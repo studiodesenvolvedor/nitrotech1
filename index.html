@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080c13">
+  <meta name="description" content="Conheça a Nitro Tech Academia por dentro, compare os planos e horários promocionais e solicite sua matrícula pelo WhatsApp.">
+  <meta property="og:title" content="Nitro Tech Academia | Planos e matrícula">
+  <meta property="og:description" content="Veja o espaço, confira os planos e fale com a equipe da Nitro Tech Academia pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nitrotech-academia.aprendizagemdraco.chatgpt.site/compartilhar.jpg">
+  <meta property="og:image:alt" content="Letreiro azul da Nitro Tech Academia com um raio contornado em amarelo">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nitro Tech Academia | Planos e matrícula</title>
+  <link rel="icon" href="letreiro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<div class="intro" hidden aria-hidden="true">
+  <div class="hero-art">
+        <div class="sign">
+          <span class="sign-edge"></span><span class="sign-edge"></span><span class="sign-edge"></span>
+          <span class="sign-edge"></span><span class="sign-edge"></span><span class="sign-edge"></span>
+          <img class="sign-back" src="letreiro.svg" alt="" width="880" height="450">
+          <img class="sign-front" src="letreiro.svg" alt="" width="880" height="450" fetchpriority="high">
+        </div>
+  </div>
+</div>
+<script>
+  (() => {
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    if (!motion.matches || !CSS.supports("transform-style", "preserve-3d") ||
+        !CSS.supports("mask-image", 'url("letreiro.svg")')) return;
+
+    const intro = document.querySelector(".intro");
+    const sign = intro.querySelector(".sign");
+    const fallback = setTimeout(reveal, 2600);
+
+    function reveal() {
+      intro.hidden = true;
+      document.documentElement.classList.remove("intro-active");
+      clearTimeout(fallback);
+      motion.removeEventListener("change", reveal);
+    }
+
+    sign.addEventListener("animationend", reveal, { once: true });
+    sign.addEventListener("animationcancel", reveal, { once: true });
+    motion.addEventListener("change", reveal, { once: true });
+    document.documentElement.classList.add("intro-active");
+    intro.hidden = false;
+  })();
+</script>
+<div class="site-content">
+<a class="skip button primary" href="#inicio">Pular para o conteúdo</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio"><img src="letreiro.svg" alt="Nitro Tech Academia — início" width="106" height="54"></a>
+    <button class="menu-button button outline" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav id="menu" aria-label="Menu principal">
+      <a href="#estrutura">A academia</a>
+      <a href="#planos">Planos</a>
+      <a href="#promocoes">Promoções</a>
+      <a href="#localizacao" id="location-nav" hidden>Localização</a>
+      <a class="button outline" data-contact>Fale no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <h1 class="sr-only" id="hero-title">Nitro Tech Academia</h1>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sign">
+          <span class="sign-edge"></span><span class="sign-edge"></span><span class="sign-edge"></span>
+          <span class="sign-edge"></span><span class="sign-edge"></span><span class="sign-edge"></span>
+          <img class="sign-back" src="letreiro.svg" alt="" width="880" height="450">
+          <img class="sign-front" src="letreiro.svg" alt="" width="880" height="450">
+        </div>
+      </div>
+      <p>Conheça a academia, confira os planos e fale com a nossa equipe.</p>
+      <div class="actions">
+        <a class="button primary" href="#planos">Ver planos</a>
+        <a class="button outline" href="#estrutura">Conhecer a academia</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section structure" id="estrutura">
+    <div class="structure-copy">
+      <h2>Conheça a Nitro Tech <em>por dentro</em></h2>
+      <a class="button outline" id="reel">Ver Reel no Instagram</a>
+    </div>
+    <div class="space-video">
+      <video controls playsinline preload="none" width="384" height="848" aria-label="Vídeo de apresentação do espaço da Nitro Tech Academia">
+        Seu navegador não oferece suporte à reprodução deste vídeo.
+      </video>
+    </div>
+  </section>
+  <section class="plans-section" id="planos">
+    <div class="wrap section">
+      <h2>Planos e <em>matrícula</em></h2>
+      <div class="plan-grid" id="plan-list"></div>
+      <div class="annual-details">
+        <h3>Benefícios exclusivos do plano anual</h3>
+        <ul id="annual-benefits"></ul>
+        <p>Consulte as condições com a equipe para saber mais sobre os procedimentos e o agendamento das sessões de estética.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="promocoes">
+    <h2>Horários <em>promocionais</em></h2>
+    <p class="availability">Vagas limitadas</p>
+    <div class="offers-grid" id="offer-list"></div>
+  </section>
+  <section class="extras">
+    <div class="wrap section extras-grid">
+      <article class="info-card">
+        <h2>Avaliações físicas</h2>
+        <dl id="assessments"></dl>
+      </article>
+      <article class="info-card">
+        <h2>Desconto regional</h2>
+        <p id="discount"></p>
+        <p>Confirme com a equipe se o desconto se aplica às ofertas de horário promocional.</p>
+        <a class="button outline" id="discount-link">Consultar desconto</a>
+      </article>
+    </div>
+  </section>
+  <section class="wrap section" id="localizacao" hidden>
+    <h2>Localização <em>e horários</em></h2>
+    <p id="address"></p>
+    <ul id="hours" hidden></ul>
+    <a class="button outline" id="map" hidden>Como chegar</a>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand footer-brand" href="#inicio"><img src="letreiro.svg" alt="" width="106" height="54"><span>Nitro Tech Academia</span></a>
+    <div class="footer-links">
+      <a data-contact id="contact-number"></a>
+      <a id="instagram">Instagram oficial</a>
+    </div>
+  </div>
+</footer>
+<div class="mobile-contact"><a class="button primary" data-contact>Fale no WhatsApp</a></div>
+</div>
+</body>
+</html>
